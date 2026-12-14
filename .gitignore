@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+build/
+publish/
+installer/output/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.rsuser
+
+# NuGet
+*.nupkg
+packages/
+
+# OS
+Thumbs.db
+.DS_Store

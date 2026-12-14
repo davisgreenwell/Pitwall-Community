@@ -1,0 +1,23 @@
+<Window x:Class="Pitwall.App.Views.CrashDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pitwall ran into a problem"
+        Width="560" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="True"
+        Background="{StaticResource BgSurface}">
+    <StackPanel Margin="20,18,20,18">
+        <TextBlock Text="Something went wrong" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" />
+        <TextBlock x:Name="MessageText" TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,8,0,0" />
+        <TextBox x:Name="DetailsBox" IsReadOnly="True" TextWrapping="NoWrap" Margin="0,12,0,0" MaxHeight="170"
+                 FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}"
+                 HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
+        <Grid Margin="0,16,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button Content="COPY DETAILS" Click="Copy_Click" Margin="0,0,8,0" Padding="10,6" FontSize="11" />
+                <Button Content="OPEN LOG FOLDER" Click="OpenLogs_Click" Padding="10,6" FontSize="11" />
+            </StackPanel>
+            <Button x:Name="PrimaryButton" HorizontalAlignment="Right" MinWidth="120" Padding="12,6" IsDefault="True"
+                    Style="{StaticResource AccentButton}" Click="Primary_Click" />
+        </Grid>
+    </StackPanel>
+</Window>

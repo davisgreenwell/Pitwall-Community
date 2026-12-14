@@ -1,0 +1,14 @@
+<Window x:Class="Pitwall.App.Views.DocumentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="760" Height="640" MinWidth="420" MinHeight="300"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource BgSurface}">
+    <DockPanel Margin="16">
+        <Button DockPanel.Dock="Bottom" Content="CLOSE" HorizontalAlignment="Right" MinWidth="100" Margin="0,12,0,0"
+                IsCancel="True" IsDefault="True" Click="Close_Click" />
+        <TextBox x:Name="DocumentText" IsReadOnly="True" TextWrapping="Wrap" FontSize="12"
+                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                 Background="{StaticResource BgDeepest}" Padding="12" />
+    </DockPanel>
+</Window>

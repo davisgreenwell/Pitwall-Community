@@ -1,0 +1,346 @@
+<UserControl x:Class="Pitwall.App.Views.LapCompareView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sp="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+             Background="{StaticResource BgDeepest}">
+    <UserControl.Resources>
+        <Style x:Key="SideTitle" TargetType="TextBlock" BasedOn="{StaticResource CardTitle}">
+            <Setter Property="Margin" Value="0,16,0,6" />
+        </Style>
+        <Style x:Key="PanelToggle" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+            <Setter Property="Margin" Value="0,2" />
+        </Style>
+        <Style x:Key="SideButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Margin" Value="0,0,0,6" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontSize" Value="11" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left sidebar -->
+        <Border Grid.Column="0" Background="{StaticResource BgSurface}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="12,4,12,12">
+
+                    <TextBlock Text="LOADED LAPS" Style="{StaticResource SideTitle}" Margin="0,10,0,6" />
+                    <TextBlock Text="Pick laps in the Browser tab to compare them here." Foreground="{StaticResource TextDim}" FontSize="11" TextWrapping="Wrap"
+                               Visibility="{Binding HasLaps, Converter={StaticResource InverseBoolToVisConverter}}" />
+                    <ItemsControl ItemsSource="{Binding LoadedLaps}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="8,6" Margin="0,0,0,4" CornerRadius="3" BorderThickness="1"
+                                        MouseLeftButtonDown="LapItem_MouseLeftButtonDown" Tag="{Binding}" Cursor="Hand"
+                                        ToolTip="Click to focus this lap: Shift+drag on a graph shifts it, and the track map colors it">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="{StaticResource BgElevated}" />
+                                            <Setter Property="BorderBrush" Value="Transparent" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsFocused}" Value="True">
+                                                    <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+                                                    <Setter Property="Background" Value="{StaticResource BgHigh}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <StackPanel>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="14" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Width="8" Height="8" CornerRadius="4" VerticalAlignment="Center"
+                                                    Background="{Binding PlotColor, Converter={StaticResource ColorToBrushConverter}}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Label}" FontSize="12" Style="{StaticResource MonoText}" Margin="4,0,0,0" VerticalAlignment="Center" />
+                                            <Button Grid.Column="2" Padding="5,1" FontSize="9" Margin="0,0,4,0" VerticalAlignment="Center"
+                                                    Command="{Binding DataContext.SetReferenceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}">
+                                                <Button.Style>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                                        <Setter Property="Content" Value="REF" />
+                                                        <Setter Property="Foreground" Value="{StaticResource TextDim}" />
+                                                        <Setter Property="ToolTip" Value="Compare the other laps against this one" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsReference}" Value="True">
+                                                                <Setter Property="Foreground" Value="{StaticResource BgDeepest}" />
+                                                                <Setter Property="Background" Value="{StaticResource Accent}" />
+                                                                <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+                                                                <Setter Property="ToolTip" Value="Reference lap: deltas are measured against it" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+                                            <Button Grid.Column="3" Content="✕" Padding="5,1" FontSize="9" VerticalAlignment="Center" ToolTip="Remove from compare"
+                                                    Command="{Binding DataContext.RemoveLapCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding Subtitle}" Foreground="{StaticResource TextDim}" FontSize="10" Margin="14,2,0,0" TextTrimming="CharacterEllipsis" />
+                                        <Grid Margin="14,4,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="offset:" FontSize="9" Foreground="{StaticResource TextDim}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                            <TextBox Grid.Column="1" Text="{Binding XOffset, UpdateSourceTrigger=PropertyChanged, StringFormat='{}{0:0.000}'}"
+                                                     FontSize="9" Padding="2,1" MinWidth="50" MaxWidth="80" HorizontalAlignment="Left"
+                                                     Background="{StaticResource BgDeepest}" Foreground="{StaticResource TextPrimary}"
+                                                     BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                                     ToolTip="Type an offset value or Shift+drag on a graph to adjust" />
+                                            <Button Grid.Column="2" Content="reset" Padding="4,1" FontSize="8" Margin="4,0,0,0"
+                                                    Command="{Binding DataContext.ResetOffsetCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}" ToolTip="Reset offset to 0" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="BIGGEST TIME LOSSES" Style="{StaticResource SideTitle}" />
+                    <TextBlock Text="{Binding CoachHint}" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <ItemsControl ItemsSource="{Binding Losses}">
+                        <ItemsControl.ItemTemplate><DataTemplate>
+                            <Button Style="{StaticResource SideButton}" HorizontalContentAlignment="Left"
+                                Command="{Binding DataContext.ZoomSectionCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                                <StackPanel Width="182">
+                                    <TextBlock Text="{Binding Title}" Foreground="{StaticResource Warn}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Detail}" FontSize="10" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="PLAYBACK" Style="{StaticResource SideTitle}" Margin="0,10,0,6" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Command="{Binding TogglePlaybackCommand}" Padding="6,4" Margin="0,0,6,0" MinWidth="40">
+                            <TextBlock FontSize="10">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="▶" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                                <Setter Property="Text" Value="⏸" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Button>
+                        <Slider Grid.Column="1" Minimum="{Binding MinCursorValue}" Maximum="{Binding MaxCursorValue}" Value="{Binding CursorPosition}" VerticalAlignment="Center" />
+                    </Grid>
+
+                    <WrapPanel Margin="0,6,0,0">
+                        <Button Content="◀|" Command="{Binding StepFrameCommand}" CommandParameter="-" Padding="6,3" ToolTip="Previous sample"/>
+                        <Button Content="|▶" Command="{Binding StepFrameCommand}" CommandParameter="+" Padding="6,3" ToolTip="Next sample"/>
+                        <Button Content="{Binding RateLabel}" Command="{Binding CycleRateCommand}" Width="96" Margin="6,0,0,0" Padding="6,3" ToolTip="Change playback speed"/>
+                    </WrapPanel>
+                    <CheckBox Content="Loop selection or lap" IsChecked="{Binding LoopSection}" Style="{StaticResource PanelToggle}"/>
+                    <TextBlock Text="PRACTICE SECTIONS" Style="{StaticResource SideTitle}" />
+                    <ItemsControl ItemsSource="{Binding Goals}">
+                        <ItemsControl.ItemTemplate><DataTemplate>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="×" ToolTip="Remove section" Style="{StaticResource IconButton}"
+                                    Command="{Binding DataContext.RemoveSectionCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"/>
+                                <Button Style="{StaticResource SideButton}" HorizontalContentAlignment="Left"
+                                    Command="{Binding DataContext.ZoomSectionCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                                    <StackPanel Width="163">
+                                        <TextBlock Text="{Binding Title}" TextWrapping="Wrap" Foreground="{StaticResource Accent}"/>
+                                        <TextBlock Text="{Binding Detail}" FontSize="10" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Button>
+                            </DockPanel>
+                        </DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Content="SAVE SELECTED SECTION" Style="{StaticResource SideButton}" Command="{Binding SaveSectionCommand}" ToolTip="Ctrl-drag the delta graph to select a range"/>
+                    <TextBlock Text="NOTES" Style="{StaticResource SideTitle}" />
+                    <TextBlock Text="Right-click a graph to pin a note to that spot on the reference lap." Foreground="{StaticResource TextDim}" FontSize="11" TextWrapping="Wrap"
+                               Visibility="{Binding HasNotes, Converter={StaticResource InverseBoolToVisConverter}}" />
+                    <ItemsControl ItemsSource="{Binding Notes}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="22" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="16" Height="16" CornerRadius="8" Background="{StaticResource Warn}" VerticalAlignment="Top" Margin="0,1,0,0">
+                                        <TextBlock Text="{Binding Number}" Foreground="{StaticResource BgDeepest}" FontSize="9" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Text}" FontSize="11" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding PositionText}" Foreground="{StaticResource TextDim}" FontSize="9" />
+                                    </StackPanel>
+                                    <Button Grid.Column="2" Content="✕" Style="{StaticResource IconButton}" FontSize="10" VerticalAlignment="Top" ToolTip="Delete note"
+                                            Command="{Binding DataContext.DeleteNoteCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="X AXIS" Style="{StaticResource SideTitle}" />
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton GroupName="XAxis" Content="DISTANCE" Style="{StaticResource Chip}"
+                                     IsChecked="{Binding XAxisMode, Converter={StaticResource EnumMatchConverter}, ConverterParameter=Distance}"
+                                     ToolTip="Line laps up by position on track, so corners line up" />
+                        <RadioButton GroupName="XAxis" Content="TIME" Style="{StaticResource Chip}"
+                                     IsChecked="{Binding XAxisMode, Converter={StaticResource EnumMatchConverter}, ConverterParameter=Time}"
+                                     ToolTip="Line laps up by time since the start of the lap" />
+                    </StackPanel>
+                    <CheckBox Content="Zoom graphs together" IsChecked="{Binding ZoomTogether}" Foreground="{StaticResource TextSecondary}" Margin="0,8,0,6" />
+                    <Button Content="RESET ZOOM" Command="{Binding ResetZoomCommand}" Style="{StaticResource SideButton}" />
+
+                    <TextBlock Text="PANELS" Style="{StaticResource SideTitle}" />
+                    <CheckBox Content="Track map" IsChecked="{Binding ShowTrackMap}" Style="{StaticResource PanelToggle}" />
+                    <CheckBox Content="Speed" IsChecked="{Binding ShowSpeed}" Style="{StaticResource PanelToggle}" />
+                    <CheckBox Content="Throttle" IsChecked="{Binding ShowThrottle}" Style="{StaticResource PanelToggle}" />
+                    <CheckBox Content="Brake" IsChecked="{Binding ShowBrake}" Style="{StaticResource PanelToggle}" />
+                    <CheckBox Content="Steering" IsChecked="{Binding ShowSteering}" Style="{StaticResource PanelToggle}" />
+                    <CheckBox Content="Gear" IsChecked="{Binding ShowGear}" Style="{StaticResource PanelToggle}" />
+                    <CheckBox Content="Delta" IsChecked="{Binding ShowDelta}" Style="{StaticResource PanelToggle}" />
+                    <CheckBox Content="Consistency" IsChecked="{Binding ShowConsistency}" Style="{StaticResource PanelToggle}" />
+
+                    <TextBlock Text="DATA" Style="{StaticResource SideTitle}" />
+                    <Button Content="EXPORT CSV" Command="{Binding ExportCsvCommand}" Style="{StaticResource SideButton}" />
+                    <Button Content="IMPORT TRACK MAP (KML)" Command="{Binding ImportTrackMapCommand}" Style="{StaticResource SideButton}" />
+                    <Button Content="CLEAR ALL" Command="{Binding ClearAllLapsCommand}" Style="{StaticResource SideButton}" />
+
+                    <Border Background="{StaticResource BgHigh}" CornerRadius="3" Padding="8" Margin="0,10,0,0">
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource TextSecondary}" FontSize="10" TextWrapping="Wrap" />
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Right: scrollable graphs -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="12">
+
+                <!-- Track Map as Canvas (not a ScottPlot graph) -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,8"
+                        Visibility="{Binding ShowTrackMap, Converter={StaticResource BoolToVisConverter}}">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,6">
+                            <TextBlock Text="TRACK MAP" Style="{StaticResource CardTitle}" VerticalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="COLOR BY" Style="{StaticResource CardTitle}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource TextDim}" />
+                                <RadioButton GroupName="MapColor" Content="SPEED" Style="{StaticResource Chip}"
+                                             IsChecked="{Binding MapColorMode, Converter={StaticResource EnumMatchConverter}, ConverterParameter=Speed}" />
+                                <RadioButton GroupName="MapColor" Content="DELTA" Style="{StaticResource Chip}"
+                                             ToolTip="Where the focused lap gains (green) or loses (red) time against the reference"
+                                             IsChecked="{Binding MapColorMode, Converter={StaticResource EnumMatchConverter}, ConverterParameter=Delta}" />
+                                <RadioButton GroupName="MapColor" Content="THROTTLE" Style="{StaticResource Chip}"
+                                             IsChecked="{Binding MapColorMode, Converter={StaticResource EnumMatchConverter}, ConverterParameter=Throttle}" />
+                                <RadioButton GroupName="MapColor" Content="BRAKE" Style="{StaticResource Chip}"
+                                             IsChecked="{Binding MapColorMode, Converter={StaticResource EnumMatchConverter}, ConverterParameter=Brake}" />
+                                <RadioButton GroupName="MapColor" Content="CONSISTENCY" Style="{StaticResource Chip}" Margin="0"
+                                             ToolTip="Where your speed varies most between the loaded laps"
+                                             IsChecked="{Binding MapColorMode, Converter={StaticResource EnumMatchConverter}, ConverterParameter=Consistency}" />
+                            </StackPanel>
+                        </Grid>
+                        <Border x:Name="TrackMapClip" Background="{StaticResource BgDeepest}" Height="350" CornerRadius="3" ClipToBounds="True"
+                                MouseLeftButtonDown="TrackMap_MouseLeftButtonDown"
+                                MouseMove="TrackMap_MouseMove"
+                                MouseLeftButtonUp="TrackMap_MouseLeftButtonUp">
+                            <Canvas x:Name="TrackMapCanvas" SizeChanged="TrackMapCanvas_SizeChanged">
+                                <Canvas.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform x:Name="TrackMapScale" ScaleX="1" ScaleY="1" />
+                                        <TranslateTransform x:Name="TrackMapTranslate" X="0" Y="0" />
+                                    </TransformGroup>
+                                </Canvas.RenderTransform>
+                            </Canvas>
+                        </Border>
+                        <Grid Margin="0,6,0,0">
+                            <StackPanel x:Name="MapLegend" Orientation="Horizontal" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding TrackMapSource}" Foreground="{StaticResource TextDim}" FontSize="10" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,8"
+                        Visibility="{Binding ShowSpeed, Converter={StaticResource BoolToVisConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="SPEED" Style="{StaticResource CardTitle}" Margin="0,0,0,4" />
+                        <sp:WpfPlot x:Name="SpeedPlot" Height="200" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,8"
+                        Visibility="{Binding ShowThrottle, Converter={StaticResource BoolToVisConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="THROTTLE" Style="{StaticResource CardTitle}" Margin="0,0,0,4" />
+                        <sp:WpfPlot x:Name="ThrottlePlot" Height="150" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,8"
+                        Visibility="{Binding ShowBrake, Converter={StaticResource BoolToVisConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="BRAKE" Style="{StaticResource CardTitle}" Margin="0,0,0,4" />
+                        <sp:WpfPlot x:Name="BrakePlot" Height="150" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,8"
+                        Visibility="{Binding ShowSteering, Converter={StaticResource BoolToVisConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="STEERING" Style="{StaticResource CardTitle}" Margin="0,0,0,4" />
+                        <sp:WpfPlot x:Name="SteeringPlot" Height="150" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,8"
+                        Visibility="{Binding ShowGear, Converter={StaticResource BoolToVisConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="GEAR" Style="{StaticResource CardTitle}" Margin="0,0,0,4" />
+                        <sp:WpfPlot x:Name="GearPlot" Height="150" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,8"
+                        Visibility="{Binding ShowDelta, Converter={StaticResource BoolToVisConverter}}">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,4">
+                            <TextBlock Text="DELTA vs REFERENCE" Style="{StaticResource CardTitle}" VerticalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="Ctrl+drag to compare one section · Ctrl+click to zero from a point" Foreground="{StaticResource TextDim}" FontSize="10" VerticalAlignment="Center" />
+                                <Button Content="CLEAR SYNC" Command="{Binding ClearDeltaSyncCommand}" Padding="8,2" FontSize="9" Margin="10,0,0,0"
+                                        Visibility="{Binding HasDeltaSync, Converter={StaticResource BoolToVisConverter}}" />
+                            </StackPanel>
+                        </Grid>
+                        <sp:WpfPlot x:Name="DeltaPlot" Height="200" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,8"
+                        Visibility="{Binding ShowConsistency, Converter={StaticResource BoolToVisConverter}}">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,4">
+                            <TextBlock Text="CONSISTENCY" Style="{StaticResource CardTitle}" />
+                            <TextBlock Text="speed spread across loaded laps · peaks are corners you haven't nailed yet" Foreground="{StaticResource TextDim}" FontSize="10" HorizontalAlignment="Right" />
+                        </Grid>
+                        <sp:WpfPlot x:Name="ConsistencyPlot" Height="150" />
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

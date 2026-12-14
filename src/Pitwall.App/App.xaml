@@ -1,0 +1,24 @@
+<Application x:Class="Pitwall.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:inf="clr-namespace:Pitwall.App.Infrastructure"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/PitwallTheme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <inf:LapTimeConverter x:Key="LapTimeConverter" />
+            <inf:DeltaConverter x:Key="DeltaConverter" />
+            <inf:ValidityConverter x:Key="ValidityConverter" />
+            <inf:ValidityBrushConverter x:Key="ValidityBrushConverter" />
+            <inf:EnumMatchConverter x:Key="EnumMatchConverter" />
+            <inf:OneBasedConverter x:Key="OneBasedConverter" />
+            <inf:CaptureButtonConverter x:Key="CaptureButtonConverter" />
+            <inf:DeltaSignConverter x:Key="DeltaSignConverter" />
+            <inf:BoolToVisConverter x:Key="BoolToVisConverter" />
+            <inf:InverseBoolToVisConverter x:Key="InverseBoolToVisConverter" />
+            <inf:ScottPlotColorToBrushConverter x:Key="ColorToBrushConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

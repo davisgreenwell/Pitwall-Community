@@ -1,0 +1,70 @@
+PITWALL PRIVACY POLICY
+
+Last updated December 14, 2026
+
+This policy explains what information Pitwall handles and what Green Delta Systems ("we", "us"), an independent software studio in Nashville, Tennessee, USA, does with it. We collect as little as we can.
+
+THE SHORT VERSION
+Pitwall runs on your computer. It has no accounts, ads, or analytics, and it never sends your telemetry, laps, usage statistics, or crash reports to us or anyone else. Anything else leaves your computer only when you choose to send it, for example by sharing a lap file or sending us diagnostics with a support request.
+
+
+1. WHAT PITWALL STORES ON YOUR COMPUTER
+
+Pitwall keeps its data in a folder on your computer (by default %LOCALAPPDATA%\GreenDelta\Pitwall; you can move it in Settings):
+  - Telemetry samples for each recorded lap (speed, inputs, gear, track position, and similar values).
+  - Session details read from iRacing: track, car, session type, and your iRacing display name, iRating, and license class.
+  - Lap labels, reference-lap choices, and coaching notes you add.
+  - Your settings.
+  - Diagnostic logs: app events and errors, kept for 14 days. Logs don't contain telemetry, but they can contain file and folder paths, which may include your Windows user name.
+
+Browser can undo the most recent lap or session deletion for five minutes or until the next deletion. Expired files are removed during cleanup or on the next launch. Locked files are retried. Copies in your backups or previous folders remain until you remove them.
+
+Pitwall can also store timing source, fuel use, track and air temperature, practice goals, recording quality and a file fingerprint to detect duplicate offline imports. Demo sessions use a separate folder in the Windows temporary directory.
+
+
+2. LOCAL OPERATION
+
+This version works without activation or an internet connection. It does not contact a licensing service or read the activation file left by an earlier version.
+
+Pitwall reads iRacing's telemetry locally from your computer's memory. That data is not sent anywhere by Pitwall.
+
+
+3. INFORMATION YOU CHOOSE TO SHARE
+
+Shared laps include telemetry, track, car, lap number, timing and validity. By default Pitwall leaves out your name, iRating, lap label and recording date. Turning off this setting includes those details. Review the export before sharing. Even a file without a name may be recognizable from its contents.
+
+Diagnostics include a previewed system summary by default. If you choose full diagnostics, Pitwall includes settings and logs, which may contain folder paths, a Windows user name, driver information and past lap summaries. Raw telemetry files and the lap database are excluded. Nothing is sent automatically. If you send an archive to us, we use it to help with your support request.
+
+Support email: If you email support@greendeltasystems.com, your message is handled by your email provider and ours. We keep support emails and any files you attach for as long as needed to help you and for our records.
+
+
+4. PREVIOUS PURCHASES
+
+Polar Software Inc. processed purchases for earlier paid versions. Polar handles payment records and receipts under its privacy policy (https://polar.sh/legal/privacy). We can see your email, order, and legacy license key to support those purchases. We never see your card number.
+
+5. HOW WE USE INFORMATION
+
+We use the information described above only to support previous purchases, answer support requests, and meet legal obligations (for example tax records). We don't sell personal information or use it for advertising.
+
+
+6. YOUR CHOICES AND RIGHTS
+
+Data stored by Pitwall is on your computer and under your control. You can ask us what we hold about you, ask us to correct or delete it, or ask us to delete your earlier license activations, by emailing support@greendeltasystems.com. For anything Polar holds (payment records, receipts), use the Polar customer portal or contact Polar directly. Depending on where you live, you may have additional rights under laws such as the GDPR or CCPA, and the right to complain to your local data protection authority.
+
+
+7. CHILDREN
+
+Pitwall is not directed at children under 13, and we don't knowingly collect their personal information.
+
+
+8. CHANGES
+
+If we change this policy, we'll update the date above and describe significant changes in the release notes or in Pitwall.
+
+
+9. CONTACT
+
+Green Delta Systems
+Nashville, Tennessee, USA
+support@greendeltasystems.com
+https://greendeltasystems.com

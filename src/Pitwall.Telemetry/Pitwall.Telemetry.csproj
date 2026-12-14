@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Pitwall.Telemetry</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Pitwall.Core\Pitwall.Core.csproj" />
+    <ProjectReference Include="..\Pitwall.Sdk\Pitwall.Sdk.csproj" />
+    <ProjectReference Include="..\Pitwall.Storage\Pitwall.Storage.csproj" />
+  </ItemGroup>
+</Project>

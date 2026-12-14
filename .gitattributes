@@ -1,0 +1,5 @@
+* text=auto
+
+# cmd.exe misparses batch files with LF-only line endings
+*.bat text eol=crlf
+*.cmd text eol=crlf

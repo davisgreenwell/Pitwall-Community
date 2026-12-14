@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- Debug symbols inside the assemblies: crash logs from customers' machines keep file and line
+         numbers, and the published folder has no loose .pdb files to ship. -->
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+</Project>

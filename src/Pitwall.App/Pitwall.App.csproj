@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Pitwall.App</RootNamespace>
+    <AssemblyName>Pitwall</AssemblyName>
+    <Version>1.1.0</Version>
+    <Authors>Green Delta Systems</Authors>
+    <Company>Green Delta Systems</Company>
+    <ApplicationIcon>Assets\pitwall.ico</ApplicationIcon>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="ScottPlot.WPF" Version="5.0.53" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\tools\Pitwall.DemoData\DemoTrack.cs" Link="Demo\DemoTrack.cs"/>
+    <Compile Include="..\..\tools\Pitwall.DemoData\StintSimulator.cs" Link="Demo\StintSimulator.cs"/>
+    <Resource Include="Assets\pitwall.ico" />
+    <Resource Include="Assets\logo-dark.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Legal documents: embedded for the in-app viewer, and shipped next to Pitwall.exe -->
+    <None Include="..\..\LICENSE" Link="LICENSE.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Resource Include="..\..\legal\*.txt" Link="Legal\%(Filename)%(Extension)" />
+    <None Include="..\..\legal\*.txt" Link="%(Filename)%(Extension)"
+          CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Pitwall.Core\Pitwall.Core.csproj" />
+    <ProjectReference Include="..\Pitwall.Sdk\Pitwall.Sdk.csproj" />
+    <ProjectReference Include="..\Pitwall.Storage\Pitwall.Storage.csproj" />
+    <ProjectReference Include="..\Pitwall.Telemetry\Pitwall.Telemetry.csproj" />
+  </ItemGroup>
+</Project>

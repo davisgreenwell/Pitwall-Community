@@ -1,0 +1,4 @@
+The matching source for Pitwall 1.1.0 is available free of charge at:
+https://github.com/davisgreenwell/Pitwall-Community/tree/v1.1.0
+
+See LICENSE.txt for the redistribution terms.
